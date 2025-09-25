@@ -1,0 +1,2 @@
+FullTime|123|Jane Doe|123|nowhere|123456|9000
+FullTime|321|John Doe|321|anywhere|123456|8000
