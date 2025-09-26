@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 class Program
 {
+    // This creates a list of the employee records that can be altered, added, and deleted throughout the program.
     static List<Employee> employees = new List<Employee>();
 
     static void Main()
@@ -11,6 +12,7 @@ class Program
 
         Console.WriteLine("\nWelcome to the Employee Management system!");
 
+        // This loop will run the menu and subsequent options in the program.
         while (running)
         {
             Console.WriteLine("\n1. Add Employee");
@@ -57,6 +59,7 @@ class Program
         }
     }
 
+    // Function handles how to add an employee to the employee list initialized above.
     static void AddEmployee()
     {
         Console.WriteLine("\nEnter a new employee:");
@@ -154,8 +157,7 @@ class Program
         Console.WriteLine("Employee added successfully!");
     }
 
-
-
+    // Function displays all the employees currently in our session's employee list. 
     static void DisplayEmployees()
     {
         if (employees.Count == 0)
@@ -172,6 +174,7 @@ class Program
         }
     }
 
+    // Function searches all employees currently in our session's employee list.
     static void SearchEmployee()
     {
         Console.Write("\nEnter employee ID to search: ");
@@ -194,6 +197,7 @@ class Program
         }
     }
 
+    // Function updates a specified employee from our session's list of employees.
     static void UpdateEmployee()
     {
         Console.Write("\nEnter employee ID to update: ");
@@ -263,6 +267,7 @@ class Program
         }
     }
 
+    // Function deletes an employee from the current session's employee list.
     static void DeleteEmployee()
     {
         Console.Write("\nEnter employee ID to delete: ");
@@ -285,6 +290,7 @@ class Program
         }
     }
 
+    // Function offloads all employees in the current session's employee list to an external txt file.
     static void SaveEmployeesToFile()
     {
         string fileName = "employees.txt";
@@ -306,6 +312,7 @@ class Program
         Console.WriteLine("\nEmployees saved to file.");
     }
 
+    // Function handles parsing employee records from a specific file and adds them to the session's employee list.
     static void LoadEmployeesFromFile()
     {
         string fileName = "employees.txt";
@@ -316,7 +323,7 @@ class Program
             return;
         }
 
-        employees.Clear(); // optional: start fresh
+        employees.Clear();
 
         string[] lines = File.ReadAllLines(fileName);
 
